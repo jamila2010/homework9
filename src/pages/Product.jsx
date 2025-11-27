@@ -2,8 +2,11 @@ import { GiH2O } from "react-icons/gi";
 import { useFetch } from "../hooks/useFetch";
 import { useState } from "react";
 import ProductList from "../components/ProductList";
+import { useContext } from "react";
+import { Context } from "../context/Context";
 
 function Product() {
+  const {totalPrice, totalAmount}=useContext(Context)
   const { data, pending, error } = useFetch(
     "https://json-api.uz/api/project/products-e/products"
   );
@@ -15,7 +18,7 @@ function Product() {
         <h2 className="font-bold text-[20px] mb-1 ">Products' list</h2>
       </div>
       <div className="flex gap-2 px-2 items-center ">
-        <p className="font-medium text-[18px] mb-1 ">Total price: $$$</p>
+        <p className="font-medium text-[18px] mb-1 ">Total price: ${totalPrice}</p>
         <button className="flex items-center text-center py-1 px-2 border rounded cursor-pointer transition-colors duration-300  hover:text-white hover:bg-amber-400 mb-3  ">
           Clear
         </button>
