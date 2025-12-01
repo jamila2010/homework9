@@ -1,10 +1,9 @@
-import { useContext } from "react";
-import { Context } from "../context/Context";
 import { FaTrash,FaShoppingBag, FaArrowLeft } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
+import { useGlobalContext } from "../hooks/useGlobalContext";
 
 function CartPage() {
-  const { totalAmount, totalPrice, cart, dispatch } = useContext(Context);
+  const { totalAmount, totalPrice, cart, dispatch } = useGlobalContext();
   return (
     <div className="container mx-auto px-10 py-5 flex flex-col gap-5  justify-center ">
       {!cart.length ? (

@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 
 function MainLayout() {
   return (
-    <div className='flex flex-col min-h-screen pt-1'>
+    <div className='flex flex-col min-h-screen pt-1 relative'>
       <header>
         <nav><Navbar/> </nav>
       </header>

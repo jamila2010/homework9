@@ -2,10 +2,14 @@ import { createContext, useEffect, useReducer } from "react";
 
 export const Context = createContext();
 
-const InitialState = {
-  cart: [],
-  totalPrice: 0,
-  totalAmount: 0,
+const InitialState = () => {
+  return localStorage.getItem("cart")
+    ? JSON.parse(localStorage.getItem("cart"))
+    : {
+        cart: [],
+        totalPrice: 0,
+        totalAmount: 0,
+      };
 };
 const changeState = (state, action) => {
   const { type, payload } = action;
@@ -38,6 +42,7 @@ const changeState = (state, action) => {
           }
         }),
       };
+
     case "DECREASE":
       return {
         ...state,
@@ -64,17 +69,23 @@ const changeState = (state, action) => {
         { totalPrice: 0, totalAmount: 0 }
       );
       return { ...state, totalPrice, totalAmount };
+    case "CLEAR":
+      return {
+        cart: [],
+        totalPrice: 0,
+        totalAmount: 0,
+      };
     default:
       return state;
   }
 };
 
-
 export const ContextProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(changeState, InitialState);
-useEffect(() => {
-  dispatch({ type: "TOTAL_PRODUCT_INFO" });
-}, [state.cart]);
+  const [state, dispatch] = useReducer(changeState, InitialState());
+  useEffect(() => {
+    dispatch({ type: "TOTAL_PRODUCT_INFO" });
+    localStorage.setItem("cart", JSON.stringify(state));
+  }, [state.cart]);
   return (
     <Context.Provider value={{ ...state, dispatch }}>
       {children}

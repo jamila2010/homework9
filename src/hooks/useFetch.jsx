@@ -11,7 +11,7 @@ export const useFetch = (url) => {
     try {
       const res = await axios.get(url);
       setData(res.data);
-       console.log(res.data);
+      console.log(res.data);
     } catch (err) {
       setError(err.message);
       console.log(err);

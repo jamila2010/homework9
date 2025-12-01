@@ -1,6 +1,30 @@
 @import "tailwindcss";
-.active{
-  font-weight: bold;
+@import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Italiana&display=swap");
+
+.active {
+  font-weight: medium;
   text-decoration: underline;
-  color: rgb(134, 37, 37);
+  color: #90CAF9;
+  font-family: 'Bubblegum Sans',sans-serif, display;
+  text-transform: scale(1.5) ;
+}
+.cedarville-cursive-regular {
+  font-family: "Cedarville Cursive", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.cursive2 {
+  font-family: "Italiana", serif;
+}
+
+.cursive {
+  font-family: "Cedarville Cursive", cursive;
+}
+.cursive3 {
+  font-family: "Cedarville Cursive", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
